@@ -18,19 +18,19 @@
 
     <nav class="bg-indigo-600 text-white shadow-lg">
         <div class="max-w-6xl mx-auto px-4 py-4">
-            <h1 class="text-2xl font-bold"><i class="fa-solid fa-robot"></i> LeadScraper v2</h1>
+            <h1 class="text-xl sm:text-2xl font-bold truncate"><i class="fa-solid fa-robot"></i> LeadScraper v2</h1>
         </div>
     </nav>
 
     <div class="max-w-6xl mx-auto px-4 py-8">
         
-        <div class="bg-white rounded-xl shadow-md p-6 mb-10">
+        <div class="bg-white rounded-xl shadow-md p-4 sm:p-6 mb-10">
             <form action="/" method="GET" onsubmit="document.getElementById('loading').style.display='block'">
                 <div class="flex flex-col md:flex-row gap-4">
-                    <input type="text" name="job_title" placeholder="Job Title" class="flex-1 p-3 border rounded" value="{{ search_term }}" required>
-                    <input type="text" name="location" placeholder="Location" class="flex-1 p-3 border rounded" value="{{ location }}" required>
+                    <input type="text" name="job_title" placeholder="Job Title" class="flex-1 w-full min-w-0 p-3 border rounded" value="{{ search_term }}" required>
+                    <input type="text" name="location" placeholder="Location" class="flex-1 w-full min-w-0 p-3 border rounded" value="{{ location }}" required>
                     <input type="hidden" name="page" value="1"> 
-                    <button type="submit" class="bg-indigo-600 text-white font-bold py-3 px-8 rounded hover:bg-indigo-700">Search</button>
+                    <button type="submit" class="bg-indigo-600 text-white font-bold py-3 px-8 rounded hover:bg-indigo-700 w-full md:w-auto">Search</button>
                 </div>
             </form>
             <div id="loading" class="loader"></div>
@@ -39,7 +39,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
             {% if jobs %}
                 {% for job in jobs %}
-                <div class="bg-white rounded-xl shadow-sm border p-6 relative group hover:shadow-lg transition">
+                <div class="bg-white rounded-xl shadow-sm border p-4 sm:p-6 relative group hover:shadow-lg transition">
                     <span class="absolute top-0 right-0 px-3 py-1 text-xs font-bold rounded-bl-lg uppercase
                         {% if 'linkedin' in job.site %} badge-linkedin
                         {% elif 'indeed' in job.site %} badge-indeed
@@ -47,11 +47,11 @@
                         {{ job.site }}
                     </span>
 
-                    <h2 class="text-lg font-bold text-gray-800 mb-1">{{ job.title }}</h2>
-                    <p class="text-gray-500 text-sm mb-4">{{ job.company }} • {{ job.location }}</p>
+                    <h2 class="text-lg font-bold text-gray-800 mb-1 pr-20 break-words">{{ job.title }}</h2>
+                    <p class="text-gray-500 text-sm mb-4 break-words">{{ job.company }} • {{ job.location }}</p>
 
                     {% if job.has_contact %}
-                        <div class="bg-green-50 border border-green-100 rounded p-2 mb-2 text-sm text-green-800">
+                        <div class="bg-green-50 border border-green-100 rounded p-2 mb-2 text-sm text-green-800 break-all min-w-0">
                             <strong>Contact Found:</strong><br>
                             {{ job.emails | join(', ') }} {{ job.phones | join(', ') }}
                         </div>
@@ -66,20 +66,20 @@
         </div>
 
         {% if jobs or page > 1 %}
-        <div class="flex justify-center gap-4">
+        <div class="flex flex-wrap justify-center items-center gap-2 sm:gap-4">
             {% if prev_page %}
                 <a href="/?job_title={{ search_term }}&location={{ location }}&page={{ prev_page }}" 
                    onclick="document.getElementById('loading').style.display='block'"
-                   class="bg-white border border-gray-300 text-gray-700 font-bold py-2 px-6 rounded hover:bg-gray-50 transition">
-                   ← Previous Page
+                   class="bg-white border border-gray-300 text-gray-700 font-bold py-2 px-4 sm:px-6 rounded hover:bg-gray-50 transition text-sm">
+                   ← Previous
                 </a>
             {% endif %}
 
-            <span class="py-2 px-4 text-gray-500 font-mono">Page {{ page }}</span>
+            <span class="py-2 px-3 text-gray-500 font-mono text-sm">Page {{ page }}</span>
 
             <a href="/?job_title={{ search_term }}&location={{ location }}&page={{ next_page }}" 
                onclick="document.getElementById('loading').style.display='block'"
-               class="bg-indigo-600 text-white font-bold py-2 px-6 rounded hover:bg-indigo-700 transition shadow-md">
+               class="bg-indigo-600 text-white font-bold py-2 px-4 sm:px-6 rounded hover:bg-indigo-700 transition shadow-md text-sm">
                Next Page →
             </a>
         </div>
